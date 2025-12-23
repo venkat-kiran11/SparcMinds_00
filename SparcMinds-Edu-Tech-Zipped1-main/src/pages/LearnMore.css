@@ -1,0 +1,157 @@
+/* ===========================
+   GLOBAL STYLES
+=========================== */
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: #f8fafc;
+  color: #111827;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+.hero-wrapper {
+  margin-top: 30px;
+}
+
+.hero-image {
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   HEADINGS & TEXT
+=========================== */
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 30px;
+  color: #0f172a;
+}
+
+.page-text {
+  line-height: 1.75;
+  color: #374151;
+  margin-top: 10px;
+}
+
+/* ===========================
+   LISTS
+=========================== */
+ul li {
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* ===========================
+   ACCORDION
+=========================== */
+.accordion-item {
+  border: none;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.accordion-button {
+  font-weight: 600;
+  background-color: #f59e0b;
+  color: #0f172a;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+.accordion-body {
+  background-color: #f9fafb;
+}
+.accordion-body li{
+  margin-bottom: 10px;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+.sidebar-card {
+  position: sticky;
+  top: 90px;
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-card h6 {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.sidebar-card ul {
+  padding-left: 18px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn-warning {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  border: none;
+  color: #111827;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #000;
+}
+
+/* ===========================
+   CONTACT SECTION
+=========================== */
+.contact-section {
+  margin-top: 80px;
+}
+
+.contact-box {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 4rem 2rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.contact-box h2 {
+  font-weight: 800;
+}
+
+.contact-box p {
+  color: #cbd5f5;
+}
+
+.contact-box a {
+  margin-top: 15px;
+  font-weight: 700;
+}
+
+/* ===========================
+   FOOTER SPACE
+=========================== */
+.page-bottom-space {
+  height: 60px;
+}
