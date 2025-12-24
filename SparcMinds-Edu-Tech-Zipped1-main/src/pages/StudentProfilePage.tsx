@@ -12,9 +12,14 @@ import {
   Phone,
   Trash2,
 } from "lucide-react";
+import { FaCalendarAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import "./StudentProfilePage.css";
 import Logo from "../assets/logo.jpg";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
+
 
 /* ================= TYPES ================= */
 
@@ -125,6 +130,15 @@ interface PlacementDetails {
 
 const StudentProfilePage: React.FC = () => {
   const navigate = useNavigate();
+     const currentYear = new Date().getFullYear();
+
+const minYearDate = new Date(currentYear - 10, 0, 1); // 10 years back
+const maxYearDate = new Date(currentYear + 2, 11, 31); // 2 years ahead
+
+
+const minDobDate = new Date(2020, 0, 1);   // Jan 1, 2020
+const maxDobDate = new Date(2030, 11, 31); // Dec 31, 2030
+
 
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
   const [profileImage, setProfileImage] = useState<string | null>(null);
@@ -322,17 +336,38 @@ const StudentProfilePage: React.FC = () => {
         />
       </div>
 
-      <div className="form-row mb-3">
-        <label className="form-label">Date of Birth<span className="required">*</span></label>
-        <input
-          type="date"
-          className="form-control"
-          placeholder="Date of Birth"
-          name="dob"
-          value={profile.dob}
-          onChange={handleProfileChange}
-        />
-      </div>
+
+<div className="form-row mb-3">
+  <label className="form-label">
+    Date of Birth <span className="required">*</span>
+  </label>
+
+  <div className="datepicker-wrapper">
+    <DatePicker
+      selected={profile.dob ? new Date(profile.dob) : null}
+      onChange={(date: Date | null) => {
+        if (!date) return;
+        setProfile({
+          ...profile,
+          dob: date.toISOString().split("T")[0],
+        });
+      }}
+      className="form-control"
+      placeholderText="Select date of birth"
+      dateFormat="dd MMM yyyy"
+      showMonthDropdown
+      showYearDropdown
+      dropdownMode="select"
+      yearDropdownItemNumber={7}
+      scrollableYearDropdown
+      minDate={minDobDate}
+      maxDate={maxDobDate}
+    />
+    <FaCalendarAlt className="datepicker-icon" />
+  </div>
+</div>
+
+
 
       <div className="form-row mb-3">
         <label className="form-label">Gender</label>
@@ -749,15 +784,68 @@ const StudentProfilePage: React.FC = () => {
         <input className="form-control" placeholder="Batch Name" value={course.batchName} onChange={(e) => setCourse({ ...course, batchName: e.target.value })} />
       </div>
 
-      <div className="form-row mb-3">
-        <label className="form-label">Start Date</label>
-        <input type="date" className="form-control" placeholder="Start Date" value={course.startDate} onChange={(e) => setCourse({ ...course, startDate: e.target.value })} />
-      </div>
 
-      <div className="form-row mb-3">
-        <label className="form-label">End Date</label>
-        <input type="date" className="form-control" placeholder="End Date" value={course.endDate} onChange={(e) => setCourse({ ...course, endDate: e.target.value })} />
-      </div>
+
+<div className="form-row mb-3">
+  <label className="form-label">Start Date</label>
+
+  <div className="datepicker-wrapper">
+    <DatePicker 
+      selected={course.startDate ? new Date(course.startDate) : null}
+      onChange={(date: Date | null) => {
+        if (!date) return;
+        setCourse({
+          ...course,
+          startDate: date.toISOString().split("T")[0],
+        });
+      }}
+      className="form-control"
+      placeholderText="Select start date"
+      dateFormat="dd MMM yyyy"
+      showMonthDropdown
+      showYearDropdown
+      dropdownMode="select"
+      minDate={new Date(currentYear - 10, 0, 1)} // 👈 10 years back
+      maxDate={new Date(currentYear + 2, 11, 31)} // 👈 2 years ahead
+    />
+    <FaCalendarAlt className="datepicker-icon" />
+  </div>
+</div>
+
+
+
+<div className="form-row mb-3">
+  <label className="form-label">End Date</label>
+
+  <div className="datepicker-wrapper">
+    <DatePicker
+      selected={course.endDate ? new Date(course.endDate) : null}
+      onChange={(date: Date | null) => {
+        if (!date) return;
+        setCourse({
+          ...course,
+          endDate: date.toISOString().split("T")[0],
+        });
+      }}
+      className="form-control"
+      placeholderText="Select end date"
+      dateFormat="dd MMM yyyy"
+      showMonthDropdown
+      showYearDropdown
+      dropdownMode="select"
+      minDate={
+        course.startDate
+          ? new Date(course.startDate)
+          : minYearDate
+      }               // 👈 cannot be before start date
+      maxDate={maxYearDate}
+    />
+    <FaCalendarAlt className="datepicker-icon" />
+  </div>
+</div>
+
+
+
 
       <div className="form-row mb-3">
         <label className="form-label">Course Status</label>
